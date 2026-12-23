@@ -1,6 +1,7 @@
 package com.hermes.android.ui.screen
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -12,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -95,7 +97,8 @@ internal fun ModelPickerSheet(
         contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
     ) {
         LazyColumn(
-            modifier = Modifier.fillMaxWidth(),
+            // Shrinks to make room for the pinned Effort row; never pushes it off screen.
+            modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
             contentPadding = PaddingValues(start = HxSpace.screen, end = HxSpace.screen, bottom = HxSpace.xl),
         ) {
             when (val current = page) {
@@ -136,13 +139,6 @@ internal fun ModelPickerSheet(
                             onClick = { onSelectModel(model) },
                             onToggleStar = { onToggleFavorite(model) },
                         )
-                    }
-                    if (showEffort) {
-                        item {
-                            NavRow(stringResource(R.string.effort), reasoningLevelLabel(reasoningLevel)) {
-                                open(ModelSheetPage.Effort)
-                            }
-                        }
                     }
                     item { SheetSection(stringResource(R.string.providers)) }
                     when {
@@ -227,6 +223,22 @@ internal fun ModelPickerSheet(
                             onToggleStar = { onToggleFavorite(model) },
                         )
                     }
+                }
+            }
+        }
+        // Effort is pinned under the list on the main page, not between the
+        // stars and the providers: a long provider list would otherwise scroll
+        // it away, and it is the one setting changed mid-chat as often as the
+        // model. Its own page keeps the Claude-style two-step (back arrow).
+        if (showEffort && page == ModelSheetPage.Main) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = HxSpace.screen, end = HxSpace.screen, bottom = HxSpace.md),
+            ) {
+                NavRow(stringResource(R.string.effort), reasoningLevelLabel(reasoningLevel)) {
+                    open(ModelSheetPage.Effort)
                 }
             }
         }

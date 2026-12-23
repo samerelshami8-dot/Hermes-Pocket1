@@ -1495,6 +1495,7 @@ fun ChatScreen(
                     onPasteLongText = viewModel::attachPastedText,
                     onRemoveAttachment = viewModel::removeAttachment,
                     activeModel = modelPickerState.activeModel,
+                    reasoningLevel = uiState.reasoningLevel,
                     onModelClick = { showModelSheet = true },
                     voiceRequest = voiceRequest,
                     onVoiceRequestTaken = { voiceRequest = null },

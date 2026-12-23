@@ -133,6 +133,7 @@ internal fun InputBar(
     onPasteLongText: ((String) -> Boolean)? = null,
     onRemoveAttachment: (PendingAttachment) -> Unit = {},
     activeModel: String? = null,
+    reasoningLevel: String? = null,
     onModelClick: () -> Unit = {},
     // Set when the assistant gesture opened the chat: start voice input once.
     voiceRequest: Any? = null,
@@ -468,7 +469,7 @@ internal fun InputBar(
                         )
                     }
                 }
-                ComposerModelButton(activeModel = activeModel, onClick = onModelClick)
+                ComposerModelButton(activeModel = activeModel, reasoningLevel = reasoningLevel, onClick = onModelClick)
                 Spacer(Modifier.weight(1f))
                 // Mid-turn the agent is running. Two DIFFERENT things can be
                 // meant by "send while it's replying", and neither replaces
