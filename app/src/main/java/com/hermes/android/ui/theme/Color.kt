@@ -2,9 +2,11 @@ package com.hermes.android.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ── Carbon — neutral near-black with sky blue; the default ──
+// ── Carbon — the default. Retuned 2026-12 to the ChatGPT / Claude mobile look
+// (open-ui references 2053, 2084, 2200): pure black night with #1F2125 composer and
+// #0A84FF accent; white day with warm greys #F4F4F2 / #E8E6E2 and #191919 text. ──
 
-val carbon_light_primary = Color(0xFF0369A1)
+val carbon_light_primary = Color(0xFF0A6CDB)
 val carbon_light_onPrimary = Color(0xFFFFFFFF)
 val carbon_light_primaryContainer = Color(0xFFE0F4FA)
 val carbon_light_onPrimaryContainer = Color(0xFF003344)
@@ -20,17 +22,17 @@ val carbon_light_error = Color(0xFFC81E1E)
 val carbon_light_onError = Color(0xFFFFFFFF)
 val carbon_light_errorContainer = Color(0xFFFEE2E2)
 val carbon_light_onErrorContainer = Color(0xFF7F1D1D)
-val carbon_light_background = Color(0xFFF7F8FA)
-val carbon_light_onBackground = Color(0xFF16181D)
+val carbon_light_background = Color(0xFFFFFFFF)
+val carbon_light_onBackground = Color(0xFF191919)
 val carbon_light_surface = Color(0xFFFFFFFF)
-val carbon_light_onSurface = Color(0xFF16181D)
-val carbon_light_surfaceVariant = Color(0xFFECEEF2)
-val carbon_light_onSurfaceVariant = Color(0xFF596170)
+val carbon_light_onSurface = Color(0xFF191919)
+val carbon_light_surfaceVariant = Color(0xFFF4F4F2)
+val carbon_light_onSurfaceVariant = Color(0xFF6B6B6B)
 val carbon_light_outline = Color(0xFF8E8E93)
-val carbon_light_outlineVariant = Color(0xFFDCE0E6)
+val carbon_light_outlineVariant = Color(0xFFE8E6E2)
 
-val carbon_dark_primary = Color(0xFF0EA5E9)
-val carbon_dark_onPrimary = Color(0xFF0C1A22)
+val carbon_dark_primary = Color(0xFF0A84FF)
+val carbon_dark_onPrimary = Color(0xFFFFFFFF)
 val carbon_dark_primaryContainer = Color(0xFF0C4A6E)
 val carbon_dark_onPrimaryContainer = Color(0xFFBAE6FD)
 val carbon_dark_secondary = Color(0xFF8D8D93)
@@ -45,29 +47,29 @@ val carbon_dark_error = Color(0xFFF87171)
 val carbon_dark_onError = Color(0xFF7F1D1D)
 val carbon_dark_errorContainer = Color(0xFF991B1B)
 val carbon_dark_onErrorContainer = Color(0xFFFECACA)
-val carbon_dark_background = Color(0xFF0D0D0D)
-val carbon_dark_onBackground = Color(0xFFE6E6EA)
-val carbon_dark_surface = Color(0xFF1F1F21)
-val carbon_dark_onSurface = Color(0xFFE6E6EA)
-val carbon_dark_surfaceVariant = Color(0xFF2B2B2E)
-val carbon_dark_onSurfaceVariant = Color(0xFFA8A8AE)
+val carbon_dark_background = Color(0xFF000000)
+val carbon_dark_onBackground = Color(0xFFECECEC)
+val carbon_dark_surface = Color(0xFF1C1C1E)
+val carbon_dark_onSurface = Color(0xFFECECEC)
+val carbon_dark_surfaceVariant = Color(0xFF1F2125)
+val carbon_dark_onSurfaceVariant = Color(0xFF9A9AA0)
 val carbon_dark_outline = Color(0xFF636366)
-val carbon_dark_outlineVariant = Color(0xFF34343A)
+val carbon_dark_outlineVariant = Color(0xFF2C2C2E)
 
 // Carbon surface containers (sheets, dialogs, menus). Night: each layer up is
 // visibly lighter, since shadows do not read on near-black — chat 0D, cards
 // and drawer 1F, composer 2B. Day: white cards on an off-white page, the
 // composer a light grey.
-val carbon_dark_surfaceContainerLowest = Color(0xFF0D0D0D)
-val carbon_dark_surfaceContainerLow = Color(0xFF171719)
-val carbon_dark_surfaceContainer = Color(0xFF1F1F21)
-val carbon_dark_surfaceContainerHigh = Color(0xFF262628)
-val carbon_dark_surfaceContainerHighest = Color(0xFF2B2B2E)
+val carbon_dark_surfaceContainerLowest = Color(0xFF000000)
+val carbon_dark_surfaceContainerLow = Color(0xFF0E0E0F)
+val carbon_dark_surfaceContainer = Color(0xFF1C1C1E)
+val carbon_dark_surfaceContainerHigh = Color(0xFF242426)
+val carbon_dark_surfaceContainerHighest = Color(0xFF2C2C2E)
 val carbon_light_surfaceContainerLowest = Color(0xFFFFFFFF)
-val carbon_light_surfaceContainerLow = Color(0xFFFBFCFD)
-val carbon_light_surfaceContainer = Color(0xFFF4F5F8)
-val carbon_light_surfaceContainerHigh = Color(0xFFEFF1F4)
-val carbon_light_surfaceContainerHighest = Color(0xFFECEEF2)
+val carbon_light_surfaceContainerLow = Color(0xFFFCFCFC)
+val carbon_light_surfaceContainer = Color(0xFFF4F4F2)
+val carbon_light_surfaceContainerHigh = Color(0xFFEFEEEB)
+val carbon_light_surfaceContainerHighest = Color(0xFFE8E6E2)
 
 // ── Lajvard (لاجورد) — one identity, two times of day. Night is an indigo sky,
 // not black; day is warm low-glare sand instead of white. Both share the lapis
