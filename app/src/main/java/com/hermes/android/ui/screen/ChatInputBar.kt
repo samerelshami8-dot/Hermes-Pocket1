@@ -93,6 +93,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.border
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -392,10 +393,14 @@ internal fun InputBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 8.dp)
-                .hxSoftShadow(radius = 10.dp, shape = RoundedCornerShape(HxRadius.lg))
-                .clip(RoundedCornerShape(HxRadius.lg))
-                .background(MaterialTheme.colorScheme.surfaceVariant)
-                .padding(4.dp),
+                // ChatGPT look (open-ui 2053 / 2200): the theme's surface with a
+                // hairline and a soft lift. Colours come only from the palette, so
+                // every theme paints its own composer.
+                .hxSoftShadow(radius = 12.dp, shape = ComposerShape)
+                .clip(ComposerShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, ComposerShape)
+                .padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 6.dp),
         ) {
             TextField(
                 state = fieldState,
@@ -624,7 +629,10 @@ internal fun InputBar(
 private enum class ComposerTrailing { Voice, Send, Stop }
 
 /** The Send disc's colour; the arrow on it is white. */
-private val SendBlue = Color(0xFF3566EF)
+private val SendBlue = Color(0xFF0A84FF)
+
+/** ChatGPT-style composer corners: rounder than cards, not a full pill (it grows to 10 lines). */
+private val ComposerShape = RoundedCornerShape(26.dp)
 
 /**
  * The composer's trailing button: a 48dp touch target around a 38dp disc.
