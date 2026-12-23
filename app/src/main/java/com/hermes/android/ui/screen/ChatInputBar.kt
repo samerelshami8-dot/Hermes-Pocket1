@@ -93,7 +93,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.border
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -135,7 +134,6 @@ internal fun InputBar(
     onPasteLongText: ((String) -> Boolean)? = null,
     onRemoveAttachment: (PendingAttachment) -> Unit = {},
     activeModel: String? = null,
-    reasoningLevel: String? = null,
     onModelClick: () -> Unit = {},
     // Set when the assistant gesture opened the chat: start voice input once.
     voiceRequest: Any? = null,
@@ -386,7 +384,6 @@ internal fun InputBar(
                 }
             }
         }
-        val isDarkUi = MaterialTheme.colorScheme.background.luminance() < 0.5f
         // Claude/ChatGPT-style composer: one rounded surface, the text on top
         // and an action row under it — attach and the model button on the
         // start side, send/steer/stop on the end. Model and effort live in the
@@ -396,16 +393,13 @@ internal fun InputBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 8.dp)
-                // ChatGPT look (open-ui 2053 / 2200): day is a white card with a
-                // hairline and a soft lift; night is a flat #1F2125 tile on black,
-                // where a shadow would not read.
-                .then(if (isDarkUi) Modifier else Modifier.hxSoftShadow(radius = 12.dp, shape = ComposerShape))
+                // ChatGPT look (open-ui 2053 / 2200): the theme's surface with a
+                // hairline and a soft lift. Colours come only from the palette, so
+                // every theme paints its own composer.
+                .hxSoftShadow(radius = 12.dp, shape = ComposerShape)
                 .clip(ComposerShape)
-                .background(if (isDarkUi) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
-                .then(
-                    if (isDarkUi) Modifier
-                    else Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, ComposerShape)
-                )
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, ComposerShape)
                 .padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 6.dp),
         ) {
             TextField(
@@ -479,7 +473,7 @@ internal fun InputBar(
                         )
                     }
                 }
-                ComposerModelButton(activeModel = activeModel, reasoningLevel = reasoningLevel, onClick = onModelClick)
+                ComposerModelButton(activeModel = activeModel, onClick = onModelClick)
                 Spacer(Modifier.weight(1f))
                 // Mid-turn the agent is running. Two DIFFERENT things can be
                 // meant by "send while it's replying", and neither replaces

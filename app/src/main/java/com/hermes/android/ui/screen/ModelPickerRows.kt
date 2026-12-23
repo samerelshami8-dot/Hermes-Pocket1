@@ -31,7 +31,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,32 +45,23 @@ import com.hermes.android.ui.viewmodel.ModelOption
 internal fun providerLabel(model: ModelOption): String = model.providerName.ifBlank { model.provider }
 
 /**
- * Claude-style sheet colours (open-ui 2084): a warm grey sheet with the rows
- * on raised cards. Day: sheet #F4F4F2, cards #FCFCFC, hairlines #E8E6E2.
- * Night: sheet #1C1C1E, cards #2C2C2E, hairlines #3A3A3C.
+ * Claude-style sheet (open-ui 2084): rows on raised rounded cards over the sheet.
+ * Colours are palette roles only — sheet surfaceContainer, cards surfaceBright,
+ * hairlines outlineVariant — so each theme paints it in its own day and night.
  */
 internal object ClaudeSheet {
-    val sheetDay = Color(0xFFF4F4F2)
-    val cardDay = Color(0xFFFCFCFC)
-    val lineDay = Color(0xFFE8E6E2)
-    val sheetNight = Color(0xFF1C1C1E)
-    val cardNight = Color(0xFF2C2C2E)
-    val lineNight = Color(0xFF3A3A3C)
     val cardRadius = 20.dp
     val rowInset = 20.dp
 }
 
 @Composable
-internal fun isDarkSheet(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
+internal fun sheetColor(): Color = MaterialTheme.colorScheme.surfaceContainer
 
 @Composable
-internal fun sheetColor(): Color = if (isDarkSheet()) ClaudeSheet.sheetNight else ClaudeSheet.sheetDay
+private fun cardColor(): Color = MaterialTheme.colorScheme.surfaceBright
 
 @Composable
-private fun cardColor(): Color = if (isDarkSheet()) ClaudeSheet.cardNight else ClaudeSheet.cardDay
-
-@Composable
-private fun lineColor(): Color = if (isDarkSheet()) ClaudeSheet.lineNight else ClaudeSheet.lineDay
+private fun lineColor(): Color = MaterialTheme.colorScheme.outlineVariant
 
 /** Where a row sits in its card: decides the rounded corners and the hairline above it. */
 internal enum class CellPos { Single, First, Middle, Last }

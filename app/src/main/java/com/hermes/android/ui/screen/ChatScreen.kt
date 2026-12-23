@@ -1,5 +1,8 @@
 package com.hermes.android.ui.screen
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsets
 import com.hermes.android.ui.design.HxRadius
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -1495,11 +1498,18 @@ fun ChatScreen(
                     onPasteLongText = viewModel::attachPastedText,
                     onRemoveAttachment = viewModel::removeAttachment,
                     activeModel = modelPickerState.activeModel,
-                    reasoningLevel = uiState.reasoningLevel,
                     onModelClick = { showModelSheet = true },
                     voiceRequest = voiceRequest,
                     onVoiceRequestTaken = { voiceRequest = null },
                 )
+                // Hidden while typing, as in ChatGPT: the keyboard needs the room.
+                val imeOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+                if (!imeOpen) {
+                    ChatBottomTabs(
+                        onOpenSessions = onNavigateToSessions,
+                        onOpenKanban = onNavigateToKanban,
+                    )
+                }
             }
         }
     }

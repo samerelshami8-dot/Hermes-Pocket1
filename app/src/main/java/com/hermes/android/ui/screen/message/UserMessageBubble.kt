@@ -42,7 +42,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,13 +78,7 @@ internal fun UserMessageBubble(
     // in every theme because the tint is translucent and the text stays onSurface.
     // 0.24, not 0.14: on near-black the lighter tint read as no bubble at all
     // (1.19:1 against the chat background); this keeps it a quiet region.
-    // Neutral grey like ChatGPT's user bubble: on Carbon's black night a blue
-    // tint read as navy and clashed with the grey composer. Other palettes keep theirs.
-    val bubbleColor = if (MaterialTheme.colorScheme.background == Color.Black) {
-        Color(0xFF2C2C2E)
-    } else {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.24f)
-    }
+    val bubbleColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.24f)
     val bubbleTextColor = MaterialTheme.colorScheme.onSurface
 
     Column(
