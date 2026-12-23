@@ -1499,13 +1499,6 @@ fun ChatScreen(
                     voiceRequest = voiceRequest,
                     onVoiceRequestTaken = { voiceRequest = null },
                 )
-                // Always drawn, never toggled with the keyboard: a bar that appears
-                // as Send closes the keyboard changes the list's height right when
-                // PinNewestTurn pins the new message to the top, and knocks the pin.
-                ChatBottomTabs(
-                    onOpenSessions = onNavigateToSessions,
-                    onOpenKanban = onNavigateToKanban,
-                )
             }
         }
     }
