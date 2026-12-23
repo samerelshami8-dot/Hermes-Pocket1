@@ -3,7 +3,6 @@ package com.hermes.android.ui.screen
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.withFrameNanos
 import com.hermes.android.ui.viewmodel.ChatMessage
 
 /*
@@ -41,24 +40,6 @@ internal fun chatAwayFromBottom(totalItems: Int, lastVisibleIndex: Int?): Boolea
 internal fun PinNewestTurn(listState: LazyListState, visible: List<ChatMessage>) {
     LaunchedEffect(chatPinKey(visible)) {
         val index = chatPinIndex(visible)
-        if (index < 0) return@LaunchedEffect
-        listState.scrollToItem(index)
-        // The room under a new turn (the streaming tail spacer) grows from nothing to a
-        // screen over ~450ms, starting with the question. Until it has, the list cannot
-        // bring the question to the top and stops part-way down the screen. So, for a
-        // short window, put it back at the top each frame while the list has room to,
-        // and stop at once if the reader starts scrolling. Still once per turn.
-        val start = withFrameNanos { it }
-        while (true) {
-            val now = withFrameNanos { it }
-            if (now - start > PIN_SETTLE_NANOS) break
-            if (listState.isScrollInProgress) break
-            val atTop = listState.firstVisibleItemIndex == index &&
-                listState.firstVisibleItemScrollOffset == 0
-            if (!atTop && listState.canScrollForward) listState.scrollToItem(index)
-        }
+        if (index >= 0) listState.scrollToItem(index)
     }
 }
-
-/** How long [PinNewestTurn] keeps the question at the top while the room under it opens. */
-private const val PIN_SETTLE_NANOS = 900_000_000L
